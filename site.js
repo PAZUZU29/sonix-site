@@ -53,7 +53,7 @@ const FX = {
 const SONGS = [
   {title: "Dead Fresh", by: "Lil Baby", file: "DeadFresh", length: 30},
   {title: "Cover Me Up", by: "Morgan Wallen", file: "covermeup", length: 30},
-  {title: "Greensleeves", by: "Traditional", file: "greensleeves", length: 45.1}];
+  {title: "My Own Worst Enemy", by: "Lit", file: "myownworst", length: 30}];
 let track = 0, ctx, bus, scope, room, dust, nodes = [], effect = "normal", playing = false, loading = false;
 let clip = null, offset = 0, began = 0, turn = 0, quizTimer = 0;     // clip: the sound playing right now
 
