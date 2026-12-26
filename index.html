@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonix, a music bot for Discord</title>
+<meta name="description" content="Sonix plays music in your Discord voice channel, with live sound effects, a music quiz, non-stop moods and saved playlists.">
+<meta name="theme-color" content="#b3c4ff">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script src="info.js"></script>
+<script src="site.js" defer></script>
+</head>
+<body data-fx="normal">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main">
+    <span class="tile"><img src="logo-mark.png" alt="" width="240" height="194"></span>SONIX</a>
+  <nav aria-label="Main">
+    <a href="#quiz">Quiz</a><a href="#commands">Commands</a><a href="#questions">Questions</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="pitch">
+    <h1>Music for your voice channel, bent any way you like</h1>
+    <p>Sonix plays songs in Discord and changes how they sound while they play. This is the panel you get, and it works: press play.</p>
+    <a class="invite" href="#add">Add Sonix to Discord</a>
+  </div>
+
+  <div class="chat" role="group" aria-label="Demo of the Sonix panel">
+    <div class="msg">
+      <img class="face" src="avatar.png" alt="" width="256" height="256">
+      <div class="body">
+        <p class="who"><b>Sonix</b><span class="app">APP</span><span class="when">Today</span></p>
+        <div class="card" id="panel">
+          <div class="song">
+            <div>
+              <p class="small" id="state">PAUSED</p>
+              <p class="title" id="title"></p>
+              <p id="by"></p>
+              <p class="small" id="added">Added by you</p>
+            </div>
+            <canvas id="scope" width="170" height="170" aria-hidden="true"></canvas>
+          </div>
+          <div class="bar" id="bar"><code id="now">0:00</code><div class="track"><i id="fill"></i></div><code id="end"></code></div>
+          <hr>
+          <div id="next"><p class="small" id="nexthead"></p><ol id="nextlist"></ol></div>
+          <hr>
+          <div class="row"><button type="button" class="b red" id="stop" aria-label="Stop" title="Stop"><img src="icons/stop_on.png" alt="" width="20" height="20"></button><button type="button" class="b " id="back" aria-label="Back" title="Back"><img src="icons/back.png" alt="" width="20" height="20"></button><button type="button" class="b blue" id="play" aria-label="Play" title="Play"><img src="icons/play_on.png" alt="" width="20" height="20"></button><button type="button" class="b " id="skip" aria-label="Skip" title="Skip"><img src="icons/skip.png" alt="" width="20" height="20"></button><button type="button" class="b " id="loop" aria-label="Loop" title="Loop"><img src="icons/loop.png" alt="" width="20" height="20"></button></div>
+          <div class="row"><button type="button" class="b green" id="add" aria-label="Add a song" title="Add a song"><img src="icons/add_on.png" alt="" width="20" height="20"></button><button type="button" class="b " id="queue" aria-label="Queue" title="Queue"><img src="icons/queue.png" alt="" width="20" height="20"></button><button type="button" class="b " id="mood" aria-label="Mood" title="Mood"><img src="icons/mood.png" alt="" width="20" height="20"></button><button type="button" class="b " id="effects" aria-label="Effects" title="Effects"><img src="icons/fx.png" alt="" width="20" height="20"></button><button type="button" class="b " id="more" aria-label="More" title="More"><img src="icons/more.png" alt="" width="20" height="20"></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="msg reply">
+      <div class="body"><div class="card" id="window" aria-live="polite"></div><p class="only">Only you can see this</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
+  <div class="chat">
+    <div class="msg">
+      <img class="face" src="avatar.png" alt="" width="256" height="256">
+      <div class="body">
+        <p class="who"><b>Sonix</b><span class="app">APP</span><span class="when">Today</span></p>
+        <div class="card">
+          <p class="small">MUSIC QUIZ &nbsp;•&nbsp; DEMO</p>
+          <p class="title plain">Which effect is this?</p>
+          <p id="quizhint" aria-live="polite">Press start to hear a clip, then pick.</p>
+          <div class="answers" id="answers"></div>
+          <hr>
+          <button class="wide green" id="clip" type="button">Start a round</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2>Guess the song before your friends do</h2>
+    <p>Type <code>/quiz</code> and everyone in the voice channel hears a clip and gets four answers. A right answer is worth 100 points, and the longer you wait the less you get.</p>
+    <p>Play a genre, an artist, one of your saved playlists, or the songs your own server has been listening to. Sonix keeps an all-time leaderboard.</p>
+  </div>
+</section>
+
+<section class="moods">
+  <h2>Name a mood and it keeps going</h2>
+  <p>One command starts non-stop music. Songs people ask for still go first.</p>
+  <p class="wall" id="wall"></p>
+  <p>Any other words work too. <code>/mood rainy sunday</code> is a perfectly good mood.</p>
+</section>
+
+<section class="more">
+  <h2>It remembers what you played</h2>
+  <dl>
+    <div><dt>Saved playlists</dt><dd>Save the queue under a name with <code>/playlist save</code>. Anyone in the server can play it again.</dd></div>
+    <div><dt>History</dt><dd>See the last 100 songs and put any of them back in the queue.</dd></div>
+    <div><dt>Wrapped</dt><dd>Top songs, top artists, who picked the most and who listened the most, for a month, a year or all time.</dd></div>
+    <div><dt>Autoplay</dt><dd>When the queue runs out, similar songs keep coming until you say stop.</dd></div>
+    <div><dt>Links from anywhere</dt><dd>Paste a Spotify, Apple Music, SoundCloud or YouTube link. Songs, albums and public playlists all work.</dd></div>
+    <div><dt>One panel, two rows of buttons</dt><dd>Pause, skip, loop, add, effects and moods, without remembering a single command.</dd></div>
+  </dl>
+</section>
+
+<section class="commands" id="commands">
+  <h2>Every command</h2>
+  <div class="tablewrap"><table><tbody id="cmds"></tbody></table></div>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Questions</h2>
+  <details><summary>Does it cost anything?</summary><p>No. There is no paid version and nothing is locked.</p></details>
+  <details><summary>Is it always online?</summary><p>Not promised. Sonix runs on one person's computer, so it's offline whenever that computer is.</p></details>
+  <details><summary>What can it see in my server?</summary><p>Its own commands and buttons, and who is in the voice channel. It doesn't ask Discord for permission to read your messages.</p></details>
+  <details><summary>What does it save?</summary><p>Song names, who asked for them, who was in the voice channel while they played, quiz scores, and the playlists you save. That's what history, Wrapped and the leaderboard are made from. It's kept in a file on the computer that runs Sonix.</p></details>
+  <details><summary>I can't hear anything</summary><p>Run <code>/testtone</code>. If you hear a beep, the connection is fine and the song was the problem. If you don't, check the bot's volume by right-clicking it in the voice channel.</p></details>
+</section>
+
+<section class="add" id="add">
+  <img class="logo" src="logo.png" alt="Sonix" width="560" height="568">
+  <div class="last"><h2>Put it in your server</h2>
+  <p id="addtext">You need the Manage Server permission. Then join a voice channel and type <code>/play</code>.</p>
+  <a class="invite big" data-invite href="#add">Add Sonix to Discord</a></div>
+</section>
+</main>
+
+<footer><p>Sonix is an independent project and isn't made by Discord, YouTube, Spotify or Apple.</p></footer>
+</body>
+</html>
