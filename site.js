@@ -25,13 +25,16 @@ MOODS.forEach((m, n) => { const s = document.createElement("span"); s.textConten
 const COMMANDS = [
   ["/play", "Play a song by name, or paste a link to a song, album or playlist"],
   ["/mood", "Non-stop music for a genre or feeling"],
+  ["/party", "Only the best part of each song, one flowing into the next"],
   ["/effect", "Change the sound: bass boost, earthquake, clear vocals, karaoke, nightcore, slowed + reverb, 8D, concert, old radio, late night"],
   ["/quiz, /leaderboard", "Start a music quiz, and see the all-time scores"],
   ["/playlist", "Save the queue, play it again, add or remove songs"],
   ["/history", "See what was played and play it again"],
   ["/wrapped", "Look back at what the server, or one person, listened to"],
   ["/autoplay", "Keep similar songs coming when the queue runs out"],
+  ["/transitions", "How long songs fade into each other, or turn that off"],
   ["/queue, /remove, /shuffle, /clear", "See the queue and tidy it up"],
+  ["/undo", "Bring back what was just removed, cleared, shuffled or stopped"],
   ["/pause, /skip, /back, /loop, /stop", "Playback, also on the panel's buttons"],
   ["/nowplaying", "Bring the panel to the bottom of the chat"],
   ["/dj", "Turn the DJ's short remarks on the panel on or off"],
@@ -185,7 +188,7 @@ $("effects").onclick = effects;
 $("add").onclick = () => { if (idle) return resume(); open("Add to the queue", node("p", "In Discord this asks for a song name or a link from YouTube, Spotify, Apple Music or SoundCloud.")); };
 $("queue").onclick = () => open("Queue", node("p", "Shows every song that's coming up. You can shuffle them or take songs out here."));
 $("mood").onclick = () => open("Pick a mood", node("p", "Choose from 24 moods, like country, lofi or road trip, and Sonix keeps that kind of music going."));
-$("more").onclick = () => open("More", node("p", "Playlists, history, the music quiz, Wrapped, autoplay and the DJ's remarks. It also explains what each button does."));
+$("more").onclick = () => open("More", node("p", "Playlists, history, the music quiz, Wrapped, autoplay, party mode, smooth transitions and the DJ's remarks. It also explains what each button does."));
 const pen = $("scope").getContext("2d");
 function draw() {
   const wave = new Uint8Array(64), W = 170;
